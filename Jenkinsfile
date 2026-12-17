@@ -10,7 +10,9 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                echo 'SonarQube configuration will be added next'
+                withSonarQubeEnv('SonarQube') {
+                    bat 'mvn sonar:sonar'
+                }
             }
         }
 
@@ -31,3 +33,4 @@ pipeline {
         }
     }
 }
+
