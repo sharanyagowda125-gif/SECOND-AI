@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -17,13 +16,17 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                bat 'docker build -t second-ai .'
+                bat 'docker build -t sharanyaa98/second-ai:latest .'
             }
         }
 
         stage('Docker Hub Push') {
             steps {
-                echo 'Docker Hub credentials will be configured next'
+                withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                    bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
+                    bat 'docker push sharanyaa98/second-ai:latest'
+                    bat 'docker logout'
+                }
             }
         }
     }
